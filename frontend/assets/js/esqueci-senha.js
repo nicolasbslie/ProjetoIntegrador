@@ -14,7 +14,7 @@ async function enviarLink() {
   botao.textContent = 'Enviando...';
 
   try {
-    const resposta = await fetch('http://localhost:3000/auth/forgot-password', {
+    const resposta = await fetch(API_BASE_URL + '/auth/forgot-password', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

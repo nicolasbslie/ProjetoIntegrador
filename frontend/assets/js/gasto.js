@@ -1,5 +1,5 @@
 /* ─── API / AUTENTICAÇÃO ─────────────────────────────── */
-const API_URL = 'http://localhost:3000';
+const API_URL = API_BASE_URL;
 
 function getToken() {
   return localStorage.getItem('token');

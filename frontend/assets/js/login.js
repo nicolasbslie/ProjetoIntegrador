@@ -3,7 +3,7 @@ async function entrar() {
       const senha = document.getElementById('senha').value.trim();
 
       try {
-        const resposta = await fetch('http://localhost:3000/auth/login', {
+        const resposta = await fetch(API_BASE_URL + '/auth/login', {
           method: 'POST',
           credentials: 'include', // necessário para o cookie httpOnly ser salvo
           headers: {

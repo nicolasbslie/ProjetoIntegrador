@@ -30,7 +30,7 @@ async function cadastrar() {
   if (!valido) return;
 
   try {
-    const resposta = await fetch('http://localhost:3000/auth/register', {
+    const resposta = await fetch(API_BASE_URL + '/auth/register', {
       method: 'POST',
       credentials: 'include',
       headers: {

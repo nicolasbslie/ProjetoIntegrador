@@ -33,7 +33,7 @@ async function redefinirSenha() {
   botao.textContent = 'Redefinindo...';
 
   try {
-    const resposta = await fetch('http://localhost:3000/auth/reset-password', {
+    const resposta = await fetch(API_BASE_URL + '/auth/reset-password', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
