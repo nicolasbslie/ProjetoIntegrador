@@ -21,7 +21,12 @@ export const AppDataSource = new DataSource({
 
     database: process.env.DB_NAME,
 
-    synchronize: true,
+    // MySQL em nuvem (Aiven, TiDB, etc.) normalmente exige SSL: DB_SSL=true
+    ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: true } : undefined,
+
+    // Cria/atualiza tabelas automaticamente. Ok para o 1º deploy;
+    // depois defina DB_SYNCHRONIZE=false em produção.
+    synchronize: process.env.DB_SYNCHRONIZE !== "false",
     logging: false,
 
     entities: [

@@ -27,10 +27,15 @@ const PORT = Number(process.env.PORT) || 3000;
 // MIDDLEWARES
 // ==============================
 
+// Atrás do proxy do Render/Railway: necessário para cookies "secure"
+app.set("trust proxy", 1);
+
 app.use(
     cors({
         // Live Server pode abrir na 5500 (padrão) ou 5501 (.vscode/settings.json)
+        // FRONTEND_ORIGIN = URL do frontend em produção (ex.: https://app.vercel.app)
         origin: [
+            ...(process.env.FRONTEND_ORIGIN ? [process.env.FRONTEND_ORIGIN] : []),
             "http://127.0.0.1:5500",
             "http://127.0.0.1:5501",
             "http://localhost:5500",

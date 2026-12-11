@@ -96,10 +96,13 @@ export class AuthController {
                 }
             );
 
+            const isProd = process.env.NODE_ENV === "production";
+
             res.cookie("token", token, {
                 httpOnly: true,
-                secure: false,
-                sameSite: "lax",
+                // Em produção front e back ficam em domínios diferentes (cross-site)
+                secure: isProd,
+                sameSite: isProd ? "none" : "lax",
                 maxAge: 1000 * 60 * 60 * 24
             });
 
@@ -120,7 +123,13 @@ export class AuthController {
 
     static async logout(req: Request, res: Response) {
 
-        res.clearCookie("token");
+        const isProd = process.env.NODE_ENV === "production";
+
+        res.clearCookie("token", {
+            httpOnly: true,
+            secure: isProd,
+            sameSite: isProd ? "none" : "lax"
+        });
 
         return res.status(200).json({
             message: "Logout realizado com sucesso."
